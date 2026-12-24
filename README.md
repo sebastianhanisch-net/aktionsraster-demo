@@ -26,6 +26,7 @@ Wie viele Stufen braucht eine Tabelle, wenn die Daten knapp sind? Und was passie
 - **Gelernte Tabelle:** ein Lauf live in der App (höchstens 50 000 Schritte); die Reihen über 32 Läufe (Zufalls-Seed 1000) liegen vorgerechnet in `akr_daten.json` (`python tools/akr_erzeugen.py`, Prüfen mit `--check`).
 - **Beste gefundene Rasterregel** (ohne Lernen): Politikiteration über die Rasterzellen auf einem feinen Zustandsgitter mit bekanntem Modell, aus drei Startregeln; das beste Ergebnis. Das ist die beste Regel, die die Suche fand, kein bewiesenes Optimum (bei manchen Rastern lassen sich einzelne Zellen noch um rund 1 % verbessern).
 - **Vergleich:** dieselbe Strecke, eine Regel mit zwei Gewichten, mit REINFORCE oder einem Kritiker aus 16 000 Schritten gelernt (Kosten aus der Formel).
+- **Zum Namen:** „REINFORCE“ steht hier für ein Verfahren in Anlehnung an Williams (1992, Machine Learning 8, 229–256, Abschnitte 4 bis 6), nicht für dessen Verfahren unverändert: Die Demo verrechnet je Schritt die Restkosten der Episode (in der Arbeit: eine Bewertung am Episodenende, den Fall je Schritt deutet sie nur an) und schätzt die Basislinie aus demselben Stapel (dort darf die Basislinie nicht von den Ausgaben der Politik abhängen). Auch der natürliche, gekappte Schritt geht über ihre Form hinaus (dort hängt die Schrittweite höchstens von den Gewichten und der Zeit ab). Die Sätze der Arbeit nimmt die Demo deshalb nicht in Anspruch.
 
 ## Befunde (gemessen, keine Behauptungen)
 
