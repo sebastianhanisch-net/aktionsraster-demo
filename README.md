@@ -134,7 +134,8 @@ Stufenbereich A ∈ {1, 2, 4}, Rasterbreite L ∈ {1; 1,5; 3}, Störung s ∈ {0
 - **Gegenproben mit anderem Rechenweg** (`test_oracle_aktionsraster.py`): die Vektorschleife gegen eine reine Schleife je Lauf über `w.schritt`, der Live-Lauf bitgleich mit der Vektorschleife, die Suche nach der Rasterregel gegen alle 27 Regeln am Skalar,
   die Bewertung gegen eine reine Schleife, die zusammengesetzte Regel gegen die zwei Einzelregeln.
 - **Aussagen dieser README** (`test_claims.py`, `test_claims_rest.py`): jede Zahl der Befunde außer den zwei als „nicht im Test“ markierten Gegenproben aus `akr_daten.json`; je ein Ausschnitt der Hauptreihe, der Rasterregel, der linearen Regeln, der
-  Einzelwagen hinter den zwei Tabellen und des Raster-Entwurfs wird mit dem Code neu gerechnet. Die Reihen der gemeinsamen Tabelle und mit 1 000 000 Schritten werden nicht neu gerechnet (dafür `python tools/akr_erzeugen.py --check`).- **Verdikte, Presets, Randfälle, Oberfläche:** jeder Zweig der Verdikte, je Preset die erwarteten Verdikt-Zeilen, Grenzen der Regler, Adresszeile, AppTest, Layout.
+  Einzelwagen hinter den zwei Tabellen und des Raster-Entwurfs wird mit dem Code neu gerechnet. Die Reihen der gemeinsamen Tabelle und mit 1 000 000 Schritten werden nicht neu gerechnet (dafür `python tools/akr_erzeugen.py --check`).
+- **Verdikte, Presets, Randfälle, Oberfläche:** jeder Zweig der Verdikte, je Preset die erwarteten Verdikt-Zeilen, Grenzen der Regler, Adresszeile, AppTest, Layout.
 
 ## Dateistruktur
 
