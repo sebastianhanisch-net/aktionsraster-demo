@@ -223,9 +223,14 @@ def verdict_stufenzahl(mediane: list, stufen: tuple = C.N_A) -> tuple:
         return "info", (f"**Feinste vorn (Rand):** {a} Stufen liegen vorn (J/J* {jtext(j)}). Ob noch feiner besser wäre, ist nicht gemessen.")
     if i == 0:
         return "warning", f"**Gröbste vorn (Rand):** {a} Stufen liegen vorn (J/J* {jtext(j)})."
-    links, rechts = stufen[i - 1], stufen[i + 1]
+    def nachbar(k: int, verb: str) -> str:
+        if np.isfinite(med[k]):
+            return f"mit {stufen[k]} Stufen {verb}{jtext(med[k])}"
+        return f"mit {stufen[k]} Stufen ist der Median instabil"
+
+    zweiter_verb = "" if np.isfinite(med[i - 1]) else "sind es "
     return "success", (f"**Optimum innen:** Unter den gemessenen Stufenzahlen liegen {a} Stufen vorn (J/J* {jtext(j)}); "
-                       f"mit {links} Stufen sind es {jtext(med[i - 1])}, mit {rechts} Stufen {jtext(med[i + 1])}.")
+                       f"{nachbar(i - 1, 'sind es ')}, {nachbar(i + 1, zweiter_verb)}.")
 
 
 def verdict_zwei(modus: str, gemeinsam: np.ndarray, getrennt: np.ndarray, ein_wagen: np.ndarray) -> tuple:

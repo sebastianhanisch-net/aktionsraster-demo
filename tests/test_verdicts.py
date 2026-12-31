@@ -42,6 +42,16 @@ def test_verdikt_stufenzahl_nennt_die_nachbarn():
     assert "5 Stufen" in text and "9 Stufen" in text and "15 Stufen" in text and "2,00" in text and "2,50" in text
 
 
+@pytest.mark.parametrize("mediane,erwartet", [
+    ([INF, 7.92, 17.89, INF, INF], "mit 3 Stufen ist der Median instabil, mit 9 Stufen sind es 17,89."),
+    ([4.0, 2.0, 1.5, INF, 3.0], "mit 5 Stufen sind es 2,00, mit 15 Stufen ist der Median instabil."),
+    ([INF, INF, 2.0, INF, INF], "mit 5 Stufen ist der Median instabil, mit 15 Stufen ist der Median instabil."),
+])
+def test_verdikt_stufenzahl_bei_instabilen_nachbarn(mediane, erwartet):
+    text = ev.verdict_stufenzahl(mediane)[1]
+    assert "sind es instabil" not in text and text.endswith(erwartet), text
+
+
 @pytest.mark.parametrize("modus,gemeinsam,getrennt,einzel,art,anfang", [
     ("gemeinsam", [INF] * 4, [2.0] * 4, [2.0] * 4, "error", "**Gemeinsame Tabelle instabil:**"),
     ("gemeinsam", [INF, 5.0, 5.0, 6.0], [2.0] * 4, [2.0] * 4, "warning", "**Teils instabil:**"),

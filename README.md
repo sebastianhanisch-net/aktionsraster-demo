@@ -48,8 +48,8 @@ Alle Zahlen: J/J* im Median, Wagen wie oben, A = 2 und Raster [−1,5; 1,5], wen
 - Bei 20 000 Schritten liegt die beste Zahl bei 31 (5 und 7 Zellen), 15 (9 Zellen), 9 (13 Zellen) und 5 (21 Zellen).
 - Mit 3 Stufen (−2, 0, 2) ist der Median in allen 20 Kombinationen dieser Reihe instabil.
 - **Deutung, nicht einzeln gemessen:** Bei 13 Zellen und 15 Stufen sind nach 20 000 Schritten 98 % der Einträge besucht, der Median ist trotzdem 4,83 gegen 2,28 mit 9 Stufen. Die Schritte verteilen sich dann auf 2 535 statt 1 521 Einträge, im Mittel
-  etwa 8 statt 13 Besuche je Eintrag; vermutlich wird jeder zu selten besucht. Der Start mit Q = 0, der jede Stufe erst ausprobieren lässt, wirkt dabei mit:
-  mit Start Q = 10 sind es 3,76 statt 4,83 (Messung dieser README, nicht im Test).
+  etwa 8 statt 13 Besuche je Eintrag; vermutlich wird jeder zu selten besucht. Ob der Start mit Q = 0, der jede Stufe erst ausprobieren lässt, dabei mitwirkt, ist offen:
+  Eine Probe mit Start Q = 10 fällt je nach Zufalls-Seed besser oder schlechter aus (Messung dieser README, nicht im Test).
 
 ### Was das Raster (Zellen und Stufen) ohne Lernen kostet (beste gefundene Rasterregel)
 
@@ -103,7 +103,7 @@ Stufenbereich A ∈ {1, 2, 4}, Rasterbreite L ∈ {1; 1,5; 3}, Störung s ∈ {0
 | beste Zahl bei 50 000 | 0 | 0 | 1 | 15 | 7 | 4 |
 
 - Ändert man nur **eine** Größe gegenüber A = 2, L = 1,5, s = 0,2 (sechs Varianten), bleibt bei 20 000 Schritten in allen 7 Fällen 9 vorn; bei 50 000 Schritten meist 15 (bei A = 1 und s = 0,5 gleichauf mit 9, höchstens 5 % Abstand), bei s = 0,05 dagegen 31.
-- J/J* hängt am Raster (A, L) und noch stärker an der Stärke der Störung: bei 50 000 Schritten erreichen 16 der 27 Entwürfe im Median nicht einmal J/J* 3 (alle 9 mit s = 0,05, 6 mit s = 0,5, nur 1 mit s = 0,2).
+- J/J* hängt am Raster (A, L) und stark an der Stärke der Störung: bei 50 000 Schritten erreichen 16 der 27 Entwürfe im Median nicht einmal J/J* 3 (alle 9 mit s = 0,05, 6 mit s = 0,5, nur 1 mit s = 0,2).
   Bei s = 0,05 sinken die besten Kosten viel stärker als die der Tabelle, J/J* wird deshalb groß.
 - A = 2 ist nicht in jedem Fall der beste Bereich: Bei Störung 0,2 ist A = 1 besser (L = 1,5, 50 000 Schritte, 15 Stufen: 1,45 statt 1,60), bei Störung 0,5 ist A = 1 mit allen gemessenen Rasterbreiten und Stufenzahlen instabil.
 
@@ -128,12 +128,12 @@ Stufenbereich A ∈ {1, 2, 4}, Rasterbreite L ∈ {1; 1,5; 3}, Störung s ∈ {0
 
 ## Tests
 
-187 Tests (`pytest tests/`):
+190 Tests (`pytest tests/`):
 
 - **Handwerte und Grundbausteine** (`test_algorithm.py`): Zufall gegen reine Ganzzahlrechnung, Riccati, die linearen Lernverfahren und die Rechnungen „von Hand“ der App.
 - **Gegenproben mit anderem Rechenweg** (`test_oracle_aktionsraster.py`): die Vektorschleife gegen eine reine Schleife je Lauf über `w.schritt`, der Live-Lauf bitgleich mit der Vektorschleife, die Suche nach der Rasterregel gegen alle 27 Regeln am Skalar,
   die Bewertung gegen eine reine Schleife, die zusammengesetzte Regel gegen die zwei Einzelregeln.
-- **Aussagen dieser README** (`test_claims.py`, `test_claims_rest.py`): jede Zahl der Befunde aus `akr_daten.json`; je ein Ausschnitt der Hauptreihe, der Rasterregel, der linearen Regeln, der
+- **Aussagen dieser README** (`test_claims.py`, `test_claims_rest.py`): jede Zahl der Befunde außer den zwei als „nicht im Test“ markierten Gegenproben aus `akr_daten.json`; je ein Ausschnitt der Hauptreihe, der Rasterregel, der linearen Regeln, der
   Einzelwagen hinter den zwei Tabellen und des Raster-Entwurfs wird mit dem Code neu gerechnet. Die Reihen der gemeinsamen Tabelle und mit 1 000 000 Schritten werden nicht neu gerechnet (dafür `python tools/akr_erzeugen.py --check`).- **Verdikte, Presets, Randfälle, Oberfläche:** jeder Zweig der Verdikte, je Preset die erwarteten Verdikt-Zeilen, Grenzen der Regler, Adresszeile, AppTest, Layout.
 
 ## Dateistruktur
@@ -155,7 +155,7 @@ Stufenbereich A ∈ {1, 2, 4}, Rasterbreite L ∈ {1; 1,5; 3}, Störung s ∈ {0
 
 ## Bewusst nicht enthalten
 
-- **Andere Startwerte, Kachelung und andere Näherungen zwischen den Zellen:** nicht untersucht; sie können die Zahlen verschieben. Die Tabelle startet mit Q = 0; bei Kosten ist das ein optimistischer Start (unversuchte Stufen gelten als die billigsten).
+- **Andere Startwerte, Kachelung und andere Näherungen zwischen den Zellen:** Andere Startwerte sind nur an einer Stelle probiert (Start Q = 10, siehe die Befunde), Kachelung und andere Näherungen nicht; sie können die Zahlen verschieben. Die Tabelle startet mit Q = 0; bei Kosten ist das ein optimistischer Start (unversuchte Stufen gelten als die billigsten).
 - **Stetige Aktion als Zahl lernen:** das ist die nächste Demo der Reihe. `dp-grenze-demo` wählt Bestellmengen als Stufen mit einem Netz, `policy-gradient-demo` lernt mit Softmax über endliche Aktionen; beide sind andere Fragen.
 - **Tiefe Verfahren mit Stufen je Stellgröße** (Netze, die für jede Stellgröße getrennt eine Stufe wählen): nicht gebaut; die Literatur dazu nennt die App.
 - **Kosten während des Lernens:** gezählt ist nur die Güte der fertigen Regel.

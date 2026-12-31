@@ -203,7 +203,8 @@ st.markdown(
     f"**Über alle 20 Kombinationen aus Raster und Budget** ({len(C.N_Z)} Raster × {len(C.MARKEN)} Budgets) liegt die beste Stufenzahl (Median) "
     f"**{lage['innen']}-mal** mitten im Bereich, **{lage['fein']}-mal** bei 31 (feinste), **{lage['grob']}-mal** bei 3 und **{lage['instabil']}-mal** ist jede instabil (Zufalls-Seed {C.SEED_MESSEN}; bei 10 000 Schritten hängt die beste Zahl am Seed). "
     "Zu wenige Stufen regeln grob (das zeigt die Rasterregel ohne Lernen weiter unten). Warum zu viele bei knappen Daten schaden, ist eine Deutung: Die Schritte verteilen sich auf so viele "
-    "Einträge, dass jeder zu selten besucht wird. Der Start mit Q = 0, der jede Stufe erst ausprobieren lässt, wirkt dabei mit."
+    "Einträge, dass jeder zu selten besucht wird. Ob der Start mit Q = 0, der jede Stufe erst ausprobieren lässt, dabei mitwirkt, ist offen: "
+    "Eine Probe mit Start Q = 10 fällt je nach Zufalls-Seed besser oder schlechter aus."
 )
 with st.expander("Beste Stufenzahl je Raster und Budget (Median J/J*)"):
     tab = []
@@ -265,7 +266,7 @@ st.markdown(
     f"**Über alle 27 Entwürfe** (A, L, Störung je drei Werte) liegt bei 50 000 Schritten **{zaehl.get(15, 0)}-mal** 15 Stufen vorn, **{zaehl.get(31, 0)}-mal** 31, "
     f"**{zaehl.get(9, 0)}-mal** 9, **{zaehl.get(5, 0)}-mal** 5, **{zaehl.get(3, 0)}-mal** 3"
     + (f" und **{zaehl[None]}-mal** ist jede Stufenzahl instabil." if zaehl.get(None) else ".")
-    + " Wie gut die Tabelle am Ende ist (J/J*), hängt am Raster (A, L) und noch stärker an der Stärke der Störung. Bei kleiner Störung sind die besten Kosten winzig; dann wird J/J* groß, auch wenn die absoluten "
+    + " Wie gut die Tabelle am Ende ist (J/J*), hängt am Raster (A, L) und stark an der Stärke der Störung. Bei kleiner Störung sind die besten Kosten winzig; dann wird J/J* groß, auch wenn die absoluten "
     "Kosten klein sind."
 )
 
@@ -279,7 +280,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist |
 |---|---|
 | **Wenige Stellgrößen** | Die gemeinsame Tabelle wächst mit jeder weiteren Stellgröße. Gemessen ist nur der Schritt von einer auf zwei (oben); für mehr ist nichts gemessen. |
-| **Raster von Hand** (Zellen, Breite, Stufenbereich) | Das Ergebnis hängt daran (Experiment oben). Die Tabelle startet optimistisch (Q = 0 bei Kosten). Ein anderer Startwert oder ein Raster mit Zwischenwerten (Kachelung) ist nicht geprüft. |
+| **Raster von Hand** (Zellen, Breite, Stufenbereich) | Das Ergebnis hängt daran (Experiment oben). Die Tabelle startet optimistisch (Q = 0 bei Kosten). Andere Startwerte sind nur an einer Stelle probiert (Start Q = 10), ein Raster mit Zwischenwerten (Kachelung) nicht. |
 | **Abzinsung 0,9 beim Lernen** | Gelernt werden abgezinste Kosten, gemessen wird der Mittelwert je Schritt. Die Abzinsung ist nur unter drei Werten (0,8, 0,9, 0,95) ausgewählt, darüber hinaus nicht untersucht. |
 | **Nur gezählte Schritte** | Die Kosten **während** des Lernens sind nicht gezählt, nur die Güte der fertigen Regel. |
 | **Keine Stellgrenze** | Die Beschleunigung der besten Regel darf beliebig groß sein, die Stufen enden bei ±A. |
